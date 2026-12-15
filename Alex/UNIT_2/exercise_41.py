@@ -1,5 +1,4 @@
 
-
 #basic notes and the frequency values
 octaves : dict[str,float] = {
     "C4" : 261.63,
@@ -13,6 +12,7 @@ octaves : dict[str,float] = {
 
 #available notes
 available_notes : list[str] = ["C","D","E","F","G","A","B"]
+
 
 try:
     #user input
@@ -34,11 +34,15 @@ try:
         raise ValueError("Not a valid range. Should be : 0,1,2,3,4,5,6,7 or 8")
 
 
-    #output of octaves
     if input_note.upper() in octaves.keys():
+        
         print(f"The value of the {input_note.upper()} note is : {octaves.get(input_note.upper())}Hz")
 
-    #output all the rest of the notes
+    else:
+            divisor : int = pow(2,4 - range)
+            freq : float = octaves.get(input_note[0:1].upper() + "4") / divisor
+    
+            print(f"The value of the {input_note.upper()} note is : {freq}Hz")
 
     
 except ValueError as vaerr:
